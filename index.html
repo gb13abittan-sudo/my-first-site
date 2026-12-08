@@ -1,73 +1,274 @@
-Sunny Side Cafe
-Menu
-Hours
-Find us
-Breakfast worth getting up for.
-Eggs cooked to order, pancakes off the griddle and fresh coffee, every day on Main Street.
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Side Cafe | Breakfast and coffee on Main Street</title>
+  <meta name="description" content="Sunny Side Cafe serves breakfast and fresh coffee every day on Main Street. See the menu, opening hours and how to find us.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #2347c5;
+      --sky-deep: #172f8a;
+      --yolk: #ffc42e;
+      --yolk-deep: #f59f0a;
+      --white: #fffdf7;
+      --ink: #14204d;
+      --ketchup: #e2452b;
+      --display: "Bricolage Grotesque", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+    }
 
-See the menu
-Call (555) 010-0199
-Closed now, opens tomorrow at 7 am
-A neighborhood cafe since 2011
-We open early, cook everything fresh and know most of our regulars by their order. The eggs come from a farm twenty minutes away and the coffee is roasted in town.
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--white);
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.02; margin: 0; letter-spacing: -0.02em; }
+    p { margin: 0; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--ketchup); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
 
-Come in for a quick coffee on the way to work or stay for a long weekend breakfast. No booking needed, though it helps to call ahead for groups of six or more.
+    /* Top bar */
+    .top { background: var(--sky); color: var(--white); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+    .brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
+    .top nav { display: flex; gap: 1.5rem; font-weight: 600; }
+    .top nav a { text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+    .top nav a:hover { border-bottom-color: var(--yolk); }
 
-The menu
-Breakfast
-Sunny side plate
-$11
-Two fried eggs, toast, roast tomato and home fries.
+    /* Hero */
+    .hero { background: var(--sky); color: var(--white); overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 2rem; padding-block: 3.5rem 5.5rem; }
+    .hero h1 { font-size: clamp(2.9rem, 8vw, 6rem); color: var(--yolk); }
+    .hero p { font-size: 1.25rem; max-width: 30ch; margin-top: 1.5rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+    .btn { display: inline-block; font-weight: 600; text-decoration: none; padding: 0.85rem 1.5rem; border-radius: 999px; border: 2px solid var(--white); }
+    .btn.solid { background: var(--yolk); border-color: var(--yolk); color: var(--ink); }
+    .btn.solid:hover { background: var(--white); border-color: var(--white); }
+    .btn:hover { background: var(--white); color: var(--ink); }
+    .status { display: inline-block; margin-top: 1.6rem; font-weight: 600; font-size: 1rem; }
+    .status::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--yolk); margin-right: 0.55rem; }
+    .status.closed::before { background: var(--ketchup); }
 
-Buttermilk pancakes
-$10
-A stack of three with maple syrup and butter.
+    /* The egg */
+    .egg { position: relative; width: min(100%, 380px); aspect-ratio: 1; margin-inline: auto; animation: plop 0.9s cubic-bezier(.2,1.4,.4,1) both; }
+    .egg-white { position: absolute; inset: 0; background: var(--white); border-radius: 56% 44% 61% 39% / 47% 58% 42% 53%; box-shadow: 0 18px 0 var(--sky-deep); }
+    .egg-yolk { position: absolute; width: 42%; aspect-ratio: 1; left: 31%; top: 27%; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffe08a 0 12%, var(--yolk) 13% 62%, var(--yolk-deep) 100%); box-shadow: 0 6px 0 rgba(20, 32, 77, 0.12); }
+    @keyframes plop { from { transform: scale(0.6) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .egg { animation: none; } html { scroll-behavior: auto; } }
 
-Waffles and berries
-$12
-Crisp waffle, seasonal berries and whipped cream.
+    /* About */
+    .about { padding-block: 5rem; }
+    .about .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+    .about h2, .menu h2, .visit h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+    .about p + p { margin-top: 1rem; }
+    .about p { max-width: 56ch; }
 
-Avocado toast
-$9
-Sourdough, smashed avocado, chili flakes. Add an egg for $2.
+    /* Menu */
+    .menu { background: var(--yolk); padding-block: 5rem; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2.5rem; }
+    .menu h3 { font-size: 1.5rem; padding-bottom: 0.7rem; border-bottom: 3px solid var(--ink); }
+    .menu ul { list-style: none; margin: 0; padding: 0; }
+    .menu li { padding-block: 1rem; border-bottom: 1px solid rgba(20, 32, 77, 0.28); }
+    .dish { display: flex; align-items: baseline; gap: 0.6rem; font-weight: 600; font-size: 1.125rem; }
+    .dish .dots { flex: 1; border-bottom: 2px dotted rgba(20, 32, 77, 0.55); transform: translateY(-0.25em); }
+    .menu li p { font-size: 0.975rem; margin-top: 0.15rem; max-width: 42ch; }
+    .menu-note { margin-top: 2rem; font-size: 0.975rem; }
 
-Coffee and drinks
-Filter coffee
-$3
-Free refills until noon.
+    /* Visit */
+    .visit { padding-block: 5rem; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin-top: 2.5rem; }
+    .visit h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; font-weight: 400; border-bottom: 1px solid rgba(20, 32, 77, 0.18); }
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.today th, tr.today td { background: var(--yolk); font-weight: 600; }
+    address { font-style: normal; }
+    .visit-lines p + p { margin-top: 0.9rem; }
+    .visit a { font-weight: 600; text-decoration-color: var(--yolk-deep); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+    .visit a:hover { text-decoration-color: var(--ketchup); }
 
-Latte or cappuccino
-$4.50
-Oat or almond milk at no extra charge.
+    /* Footer */
+    footer { background: var(--ink); color: var(--white); padding-block: 2rem; font-size: 0.95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
 
-Fresh orange juice
-$5
-Squeezed when you order it.
+    @media (max-width: 760px) {
+      .top nav { gap: 1rem; font-size: 0.95rem; }
+      .hero .wrap { grid-template-columns: 1fr; padding-block: 2rem 4.5rem; }
+      .egg { width: 62%; order: -1; }
+      .about .wrap, .menu-grid, .visit-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+      .about, .menu, .visit { padding-block: 3.5rem; }
+    }
+  </style>
+</head>
+<body>
 
-Pot of tea
-$3.50
-English breakfast, green or mint.
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">Sunny Side Cafe</a>
+      <nav aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#visit">Hours</a>
+        <a href="#visit">Find us</a>
+      </nav>
+    </div>
+  </header>
 
-Tell us about any allergies when you order and we will adjust the dish where we can.
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Breakfast worth getting up for.</h1>
+          <p>Eggs cooked to order, pancakes off the griddle and fresh coffee, every day on Main Street.</p>
+          <div class="actions">
+            <a class="btn solid" href="#menu">See the menu</a>
+            <a class="btn" href="tel:+15550100199">Call (555) 010-0199</a>
+          </div>
+          <p class="status" id="status" hidden></p>
+        </div>
+        <div class="egg" aria-hidden="true">
+          <div class="egg-white"></div>
+          <div class="egg-yolk"></div>
+        </div>
+      </div>
+    </section>
 
-Come and see us
-Opening hours
-Monday	7:00 am to 3:00 pm
-Tuesday	7:00 am to 3:00 pm
-Wednesday	7:00 am to 3:00 pm
-Thursday	7:00 am to 3:00 pm
-Friday	7:00 am to 3:00 pm
-Saturday	8:00 am to 4:00 pm
-Sunday	8:00 am to 4:00 pm
-Where to find us
-12 Main Street
-Springfield
+    <section class="about">
+      <div class="wrap">
+        <h2>A neighborhood cafe since 2011</h2>
+        <div>
+          <p>We open early, cook everything fresh and know most of our regulars by their order. The eggs come from a farm twenty minutes away and the coffee is roasted in town.</p>
+          <p>Come in for a quick coffee on the way to work or stay for a long weekend breakfast. No booking needed, though it helps to call ahead for groups of six or more.</p>
+        </div>
+      </div>
+    </section>
 
-Get directions on Google Maps
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <h2>The menu</h2>
+        <div class="menu-grid">
+          <div>
+            <h3>Breakfast</h3>
+            <ul>
+              <li>
+                <div class="dish"><span>Sunny side plate</span><span class="dots"></span><span>$11</span></div>
+                <p>Two fried eggs, toast, roast tomato and home fries.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Buttermilk pancakes</span><span class="dots"></span><span>$10</span></div>
+                <p>A stack of three with maple syrup and butter.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Waffles and berries</span><span class="dots"></span><span>$12</span></div>
+                <p>Crisp waffle, seasonal berries and whipped cream.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Avocado toast</span><span class="dots"></span><span>$9</span></div>
+                <p>Sourdough, smashed avocado, chili flakes. Add an egg for $2.</p>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Coffee and drinks</h3>
+            <ul>
+              <li>
+                <div class="dish"><span>Filter coffee</span><span class="dots"></span><span>$3</span></div>
+                <p>Free refills until noon.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Latte or cappuccino</span><span class="dots"></span><span>$4.50</span></div>
+                <p>Oat or almond milk at no extra charge.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Fresh orange juice</span><span class="dots"></span><span>$5</span></div>
+                <p>Squeezed when you order it.</p>
+              </li>
+              <li>
+                <div class="dish"><span>Pot of tea</span><span class="dots"></span><span>$3.50</span></div>
+                <p>English breakfast, green or mint.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="menu-note">Tell us about any allergies when you order and we will adjust the dish where we can.</p>
+      </div>
+    </section>
 
-Phone: (555) 010-0199
+    <section class="visit" id="visit">
+      <div class="wrap">
+        <h2>Come and see us</h2>
+        <div class="visit-grid">
+          <div>
+            <h3>Opening hours</h3>
+            <table id="hours">
+              <tbody>
+                <tr data-day="1"><th scope="row">Monday</th><td>7:00 am to 3:00 pm</td></tr>
+                <tr data-day="2"><th scope="row">Tuesday</th><td>7:00 am to 3:00 pm</td></tr>
+                <tr data-day="3"><th scope="row">Wednesday</th><td>7:00 am to 3:00 pm</td></tr>
+                <tr data-day="4"><th scope="row">Thursday</th><td>7:00 am to 3:00 pm</td></tr>
+                <tr data-day="5"><th scope="row">Friday</th><td>7:00 am to 3:00 pm</td></tr>
+                <tr data-day="6"><th scope="row">Saturday</th><td>8:00 am to 4:00 pm</td></tr>
+                <tr data-day="0"><th scope="row">Sunday</th><td>8:00 am to 4:00 pm</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="visit-lines">
+            <h3>Where to find us</h3>
+            <address>
+              <p>12 Main Street<br>Springfield</p>
+            </address>
+            <p><a href="https://www.google.com/maps/search/?api=1&query=12+Main+Street+Springfield">Get directions on Google Maps</a></p>
+            <p>Phone: <a href="tel:+15550100199">(555) 010-0199</a></p>
+            <p>Email: <a href="mailto:hello@sunnysidecafe.example">hello@sunnysidecafe.example</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-Email: hello@sunnysidecafe.example
+  <footer>
+    <div class="wrap">
+      <span>Sunny Side Cafe, 12 Main Street</span>
+      <span>Open every day for breakfast and coffee</span>
+    </div>
+  </footer>
 
-Sunny Side Cafe, 12 Main Street
-Open every day for breakfast and coffee
+  <script>
+    // Highlights today's row in the hours table and shows whether the cafe is open right now.
+    (function () {
+      var hours = { 0: [8, 16], 1: [7, 15], 2: [7, 15], 3: [7, 15], 4: [7, 15], 5: [7, 15], 6: [8, 16] };
+      var now = new Date();
+      var day = now.getDay();
+      var time = now.getHours() + now.getMinutes() / 60;
+
+      var row = document.querySelector('#hours tr[data-day="' + day + '"]');
+      if (row) row.classList.add('today');
+
+      function label(h) { return (h > 12 ? h - 12 : h) + (h >= 12 ? ' pm' : ' am'); }
+
+      var status = document.getElementById('status');
+      var open = time >= hours[day][0] && time < hours[day][1];
+      if (open) {
+        status.textContent = 'Open now until ' + label(hours[day][1]);
+      } else if (time < hours[day][0]) {
+        status.textContent = 'Closed now, opens today at ' + label(hours[day][0]);
+        status.classList.add('closed');
+      } else {
+        var next = (day + 1) % 7;
+        status.textContent = 'Closed now, opens tomorrow at ' + label(hours[next][0]);
+        status.classList.add('closed');
+      }
+      status.hidden = false;
+    })();
+  </script>
+</body>
+</html>
